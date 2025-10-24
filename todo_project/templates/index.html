@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h1>Welcome, {{ request.user.username }}</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Task</button>
+    </form>
+    <ul>
+    {% for task in tasks %}
+        <li>
+            {{ task.title }} - {% if task.completed %}✅{% else %}❌{% endif %}
+            <a href="{% url 'toggle_complete' task.id %}">[Toggle]</a>
+            <a href="{% url 'update_task' task.id %}">[Edit]</a>
+            <a href="{% url 'delete_task' task.id %}">[Delete]</a>
+        </li>
+    {% endfor %}
+</ul>
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>
